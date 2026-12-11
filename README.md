@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Class Election: On-Chain Voting (Solidity + Hardhat)
 
 A class representative election as a smart contract, with Hardhat tests and a small MetaMask web page.
@@ -65,3 +66,7 @@ npm run frontend                                         # serves http://localho
 In MetaMask, import one of the private keys printed by `hardhat node` (account #0 is the admin; #1 to #4 are the demo voters). Open the page, click **Connect MetaMask**, then **Load**. Use a test account only, never a real wallet.
 
 The page shows the phase, deadline countdown and live tally, lets whitelisted voters vote, shows the result (including ties), and gives the admin forms for each phase.
+=======
+# BlockChain_VotingTask
+This is a blockChain based Voting Project
+>>>>>>> 03e03e0f7e849140bbf5e21dd9e33ff38c985750
