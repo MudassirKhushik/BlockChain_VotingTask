@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Class Election dApp</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Class Representative Election</h1>
+      <p class="sub">On-chain voting · Registration → Voting → Ended</p>
+    </div>
+    <button id="connectBtn" class="primary">Connect MetaMask</button>
+  </header>
+
+  <main>
+    <section class="card" id="contractCard">
+      <h2>Contract</h2>
+      <div class="row">
+        <input id="addressInput" placeholder="Election contract address (0x...)" spellcheck="false" />
+        <button id="loadBtn">Load</button>
+      </div>
+      <p class="muted" id="netInfo">Not connected.</p>
+    </section>
+
+    <section class="card" id="statusCard" hidden>
+      <h2>Status</h2>
+      <div class="grid">
+        <div><span class="label">Phase</span><span id="phaseBadge" class="badge">-</span></div>
+        <div><span class="label">Voting deadline</span><span id="deadline">-</span></div>
+        <div><span class="label">Your account</span><span id="account" class="mono">-</span></div>
+        <div><span class="label">Your role</span><span id="role">-</span></div>
+      </div>
+    </section>
+
+    <section class="card" id="candidatesCard" hidden>
+      <h2>Candidates</h2>
+      <ul id="candidateList" class="candidates"></ul>
+      <p class="muted" id="candidateHint"></p>
+    </section>
+
+    <section class="card result" id="resultCard" hidden>
+      <h2>Result</h2>
+      <p id="resultText"></p>
+    </section>
+
+    <section class="card" id="adminCard" hidden>
+      <h2>Admin panel</h2>
+      <div id="adminRegistration">
+        <label>Add candidate</label>
+        <div class="row">
+          <input id="candName" placeholder="Candidate name" />
+          <button id="addCandBtn">Add</button>
+        </div>
+        <label>Whitelist voters (one address per line or comma separated)</label>
+        <textarea id="voterList" rows="4" placeholder="0x...&#10;0x..."></textarea>
+        <button id="whitelistBtn">Whitelist voters</button>
+        <label>Start voting</label>
+        <div class="row">
+          <input id="durationMin" type="number" min="1" value="60" />
+          <span class="muted">minutes</span>
+          <button id="startBtn" class="primary">Start voting</button>
+        </div>
+      </div>
+      <div id="adminVoting">
+        <p class="muted">Voting is open. The admin can close the election at any time (normally after the deadline).</p>
+        <button id="endBtn" class="danger">End election</button>
+      </div>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
